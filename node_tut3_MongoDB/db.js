@@ -1,5 +1,14 @@
 const mongoose = require('mongoose');
-const mongourl = 'mongodb://127.0.0.1:27017/hotels'
+// require('dotenv').config(); 
+require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
+const mongourlLocal = process.env.MONGO_URL_LOCAL // local
+
+const mongourl = process.env.MONGO_URL; // from .env file 
+
+console.log('MONGO_URL:', mongourl);
+
+mongoose.connect(mongourl);
+
 // mongoose.connect(mongourl).then(()=>{
 //     console.log('connected to mongoDB');
 // }
@@ -7,7 +16,6 @@ const mongourl = 'mongodb://127.0.0.1:27017/hotels'
 //     console.log('error', e);
 // }
 // );
-mongoose.connect(mongourl);
 const db = mongoose.connection;
 db.on('error', console.error.bind(console, 'connection error:'));
 db.once('connected', ()=>{
